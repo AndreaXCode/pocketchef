@@ -19,12 +19,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -40,6 +44,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -65,6 +71,8 @@ fun LoginContent() {
 
         //Estados
         var email by remember { mutableStateOf("") }
+        var password by remember { mutableStateOf("") }
+        var passwordVisible by remember { mutableStateOf(false) }
         var isChecked by remember { mutableStateOf(false) }
 
 
@@ -118,8 +126,8 @@ fun LoginContent() {
                     modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
 
                 TextField(
-                    value = "",
-                    onValueChange = {},
+                    value = email,
+                    onValueChange = {newEmail -> email = newEmail},
                     placeholder = {Text(text = "correo@example.com")},
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth(),
@@ -142,10 +150,17 @@ fun LoginContent() {
                     modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
 
                 TextField(
-                    value = "",
-                    onValueChange = {},
+                    value = password,
+                    onValueChange = {newPassword -> password = newPassword},
                     placeholder = {Text(text = "Introduce tu contraseña")},
                     shape = RoundedCornerShape(10.dp),
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Icon(imageVector = image, contentDescription = null)
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -165,7 +180,11 @@ fun LoginContent() {
                     modifier = Modifier.align(Alignment.Start)) {
                     Checkbox(
                         checked = isChecked,
-                        onCheckedChange = {isChecked = it}
+                        onCheckedChange = {isChecked = it},
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = Color(0XFF6B8F71),
+                            uncheckedColor = Color(0XFF6B8F71)
+                        )
                     )
 
                     Text(text = "Recordarme", fontSize = 11.sp)

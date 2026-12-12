@@ -87,7 +87,7 @@ fun RegisterContent() {
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .padding(horizontal = 22.dp, vertical = 8.dp)
         ) {
 
             //Cabecera de mi app
@@ -293,7 +293,7 @@ fun RegisterContent() {
                         )
                     )
 
-                    Text(text = "Acepto los términos y condiciones", fontSize = 14.sp)
+                    Text(text = "Acepto los términos y condiciones", fontSize = 11.sp)
                 }
                 Spacer(modifier = Modifier.height(4.dp))
 

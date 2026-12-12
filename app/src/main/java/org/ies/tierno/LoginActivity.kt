@@ -4,13 +4,37 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.ies.tierno.ui.theme.PocketChefTheme
 
 class LoginActivity : ComponentActivity() {
@@ -19,29 +43,132 @@ class LoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PocketChefTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting2(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                LoginContent()
             }
         }
     }
 }
 
 @Composable
-fun Greeting2(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun LoginContent() {
+
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        //Estados
+        var email by remember { mutableStateOf("") }
+        var isChecked by remember { mutableStateOf(false) }
+
+
+
+        Column(modifier = Modifier
+            .padding(innerPadding)
+            .padding(horizontal = 22.dp, vertical = 8.dp)) {
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(painter = painterResource(id = R.drawable.logo),
+                    contentDescription = "Logo de mi app",
+                    modifier = Modifier
+                        .width(64.dp)
+                        .height(64.dp),
+                    contentScale = ContentScale.Crop)
+
+                Spacer(Modifier.width(15.dp))
+
+                Column() {
+                    Text(text = "PocketChef",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF304D3B))
+
+                    Text(text = "Tu cocina, mejor organizada",
+                        fontSize = 13.sp,
+                        color = Color(0xFF718176))
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text("Saborea cada momento", fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp)
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(text = "¡Bienvenido de nuevo!", fontSize = 28.sp,
+                fontWeight = FontWeight.Bold, color = Color(0xFF304D3B))
+
+            Text(text = "Organiza tus recetas y planifica tu semana",
+                fontSize = 14.sp, color = Color(0xFF718176))
+
+
+            Spacer(Modifier.height(10.dp))
+
+            Column(modifier = Modifier.fillMaxWidth()) {
+
+                Text("Correo electrónico", color = Color(0xFF415B4B),
+                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp))
+
+                TextField(
+                    value = "",
+                    onValueChange = {},
+                    placeholder = {Text(text = "correo@example.com")},
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text("Contraseña", color = Color(0xFF415B4B),
+                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp))
+
+                TextField(
+                    value = "",
+                    onValueChange = {},
+                    placeholder = {Text(text = "Introduce tu contraseña")},
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                //CheckBox
+                Row(verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.align(Alignment.Start)) {
+                    Checkbox(
+                        checked = isChecked,
+                        onCheckedChange = {isChecked = it}
+                    )
+
+                    Text(text = "Recordarme", fontSize = 11.sp)
+
+                    Spacer(modifier = Modifier.width(6.dp))
+
+                    Text(text = "¿Has olvidado tu contraseña?",
+                        fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                        color = Color(0XFF6B8F71))
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Row() {
+
+                }
+
+
+
+
+
+            }
+
+
+
+        }
+
+    }
+
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview2() {
     PocketChefTheme {
-        Greeting2("Android")
+        LoginContent()
     }
 }

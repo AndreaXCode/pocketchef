@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,14 +16,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
+import androidx.compose.material.icons.filled.ArrowRightAlt
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,55 +69,78 @@ class RegisterActivity : ComponentActivity() {
 
 @Composable
 fun RegisterContent() {
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+    Scaffold(modifier = Modifier.fillMaxSize() .background(Color(0xFFf8f5ec))) { innerPadding ->
 
         //Estados que voy a necesitar
+        var name by remember { mutableStateOf("") }
+        var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
         var confirmPassword by remember { mutableStateOf("") }
         var passwordVisible by remember { mutableStateOf(false) }
         var confirmPasswordVisible by remember { mutableStateOf(false) }
         var isChecked by remember { mutableStateOf(false) } //Checkbox desactivado
 
-        Column(modifier = Modifier
-            .padding(innerPadding)
-            .padding(horizontal = 24.dp, vertical = 18.dp)) {
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+        ) {
 
             //Cabecera de mi marca
-            Row(verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 15.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Image(
                     painter = painterResource(id = R.drawable.logo),
                     contentDescription = "Logo de mi app",
                     modifier = Modifier
-                        .width(80.dp)
-                        .height(80.dp),
+                        .width(64.dp)
+                        .height(64.dp),
 
-                    contentScale = ContentScale.Crop)
+                    contentScale = ContentScale.Crop
+                )
 
-                Spacer(modifier = Modifier.width(20.dp))
+                Spacer(modifier = Modifier.width(15.dp))
 
                 Column {
                     //Nombre de App
-                    Text(text = "PocketChef", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF304D3B))
+                    Text(
+                        text = "PocketChef",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF304D3B)
+                    )
 
                     //Pequeña frase
-                    Text(text = "Tu cocina, mejor organizada", fontSize = 13.sp, color = Color(0xFF718176))
+                    Text(
+                        text = "Tu cocina, mejor organizada",
+                        fontSize = 13.sp,
+                        color = Color(0xFF718176)
+                    )
                 }
             }
 
             Spacer(Modifier.height(10.dp))
 
-            Text(text = "SABOREA CADA MOMENTO", fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp)
+            Text(
+                text = "SABOREA CADA MOMENTO", fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp
+            )
 
             Spacer(Modifier.height(8.dp))
 
-            Text(text = "¡Empieza a cocinar!", fontSize = 28.sp,
-                fontWeight = FontWeight.Bold, color = Color(0xFF304D3B))
+            Text(
+                text = "¡Empieza a cocinar!", fontSize = 28.sp,
+                fontWeight = FontWeight.Bold, color = Color(0xFF304D3B)
+            )
 
             Spacer(Modifier.height(4.dp))
 
-            Text(text = "Crea tu cuenta y organiza tu cocina", fontSize = 14.sp, color = Color(0xFF718176))
+            Text(
+                text = "Crea tu cuenta y organiza tu cocina",
+                fontSize = 14.sp,
+                color = Color(0xFF718176)
+            )
 
             Spacer(Modifier.height(20.dp))
 
@@ -119,8 +148,17 @@ fun RegisterContent() {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
 
                 //Nombre
-                Text(text = "Nombre", color = Color(0xFF415B4B), modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
-                TextField(value = "", onValueChange = {}, placeholder = {Text(text ="Tu nombre")},
+                Text(
+                    text = "Nombre",
+                    color = Color(0xFF415B4B),
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .align(Alignment.Start)
+                )
+                TextField(
+                    value = name,
+                    onValueChange = {newName -> name = newName},
+                    placeholder = { Text(text = "Tu nombre") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -128,15 +166,22 @@ fun RegisterContent() {
                             contentDescription = "User",
                             tint = Color(0xFF6B8F71)
                         )
-                    }
+                    },
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 //Email
-                Text(text = "Correo electrónico", color = Color(0xFF415B4B),
-                    modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
-                TextField(value = "", onValueChange = {}, placeholder = {Text(text ="correo@example.com")},
+                Text(
+                    text = "Correo electrónico", color = Color(0xFF415B4B),
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .align(Alignment.Start)
+                )
+                TextField(
+                    value = email,
+                    onValueChange = {newEmail -> email = newEmail},
+                    placeholder = { Text(text = "correo@example.com") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -150,18 +195,25 @@ fun RegisterContent() {
                 Spacer(modifier = Modifier.height(20.dp))
 
                 //Password
-                Text(text = "Contraseña", color = Color(0xFF415B4B), modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
+                Text(
+                    text = "Contraseña",
+                    color = Color(0xFF415B4B),
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .align(Alignment.Start)
+                )
                 TextField(
                     value = password,
-                    onValueChange = {newPassword -> password = newPassword},
+                    onValueChange = { newPassword -> password = newPassword },
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
-                        val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
-                        IconButton(onClick = {passwordVisible = !passwordVisible}) {
+                        val image =
+                            if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(imageVector = image, contentDescription = null)
                         }
                     },
-                    placeholder = {Text(text ="Mínimo 8 caracteres")},
+                    placeholder = { Text(text = "Mínimo 8 caracteres") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -175,18 +227,25 @@ fun RegisterContent() {
                 Spacer(modifier = Modifier.height(20.dp))
 
                 //Password
-                Text(text = "Confirmar contraseña", color = Color(0xFF415B4B), modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
+                Text(
+                    text = "Confirmar contraseña",
+                    color = Color(0xFF415B4B),
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .align(Alignment.Start)
+                )
                 TextField(
                     value = confirmPassword,
-                    onValueChange = {newConfirmPassword -> confirmPassword = newConfirmPassword},
+                    onValueChange = { newConfirmPassword -> confirmPassword = newConfirmPassword },
                     visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
-                        val image = if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
-                        IconButton(onClick = {confirmPasswordVisible = !confirmPasswordVisible}) {
+                        val image =
+                            if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                        IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
                             Icon(imageVector = image, contentDescription = null)
                         }
                     },
-                    placeholder = {Text(text ="Repite la contraseña")},
+                    placeholder = { Text(text = "Repite la contraseña") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -196,27 +255,68 @@ fun RegisterContent() {
                         )
                     }
                 )
+                Spacer(modifier = Modifier.height(4.dp))
 
                 //CheckBox
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Checkbox(
                         checked = isChecked,
-                        onCheckedChange = {isChecked = it}
+                        onCheckedChange = { isChecked = it }
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(text = "Acepto los términos y condiciones")
+
+                    Text(text = "Acepto los términos y condiciones", fontSize = 14.sp)
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        onClick = {},
+                        colors = ButtonColors(
+                            containerColor = Color(0XFF6B8F71),
+                            contentColor = Color.White,
+                            disabledContentColor = Color.Gray,
+                            disabledContainerColor = Color.Black
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(30)
+                    ) {
+                        Text(text = "Crear cuenta", fontSize = 18.sp)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(text = "o")
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        onClick = {},
+                        colors = ButtonColors(
+                            containerColor = Color(0XFFFFFDF7),
+                            contentColor = Color.Black,
+                            disabledContentColor = Color.Gray,
+                            disabledContainerColor = Color.Black
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(30)
+                    ) {
+                        Text(text = "Registrarme con Google", fontSize = 18.sp)
+                    }
                 }
 
 
 
+
+
+
             }
-
-
-
-
-
-
-
 
 
         }

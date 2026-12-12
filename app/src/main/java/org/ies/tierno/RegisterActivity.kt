@@ -18,14 +18,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +41,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,6 +64,13 @@ class RegisterActivity : ComponentActivity() {
 @Composable
 fun RegisterContent() {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        //Estados que voy a necesitar
+        var password by remember { mutableStateOf("") }
+        var confirmPassword by remember { mutableStateOf("") }
+        var passwordVisible by remember { mutableStateOf(false) }
+        var confirmPasswordVisible by remember { mutableStateOf(false) }
+        var isChecked by remember { mutableStateOf(false) } //Checkbox desactivado
 
         Column(modifier = Modifier
             .padding(innerPadding)
@@ -96,7 +113,7 @@ fun RegisterContent() {
 
             Text(text = "Crea tu cuenta y organiza tu cocina", fontSize = 14.sp, color = Color(0xFF718176))
 
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(20.dp))
 
 
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -134,7 +151,17 @@ fun RegisterContent() {
 
                 //Password
                 Text(text = "Contraseña", color = Color(0xFF415B4B), modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
-                TextField(value = "", onValueChange = {}, placeholder = {Text(text ="Mínimo 8 caracteres")},
+                TextField(
+                    value = password,
+                    onValueChange = {newPassword -> password = newPassword},
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                        IconButton(onClick = {passwordVisible = !passwordVisible}) {
+                            Icon(imageVector = image, contentDescription = null)
+                        }
+                    },
+                    placeholder = {Text(text ="Mínimo 8 caracteres")},
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -149,7 +176,17 @@ fun RegisterContent() {
 
                 //Password
                 Text(text = "Confirmar contraseña", color = Color(0xFF415B4B), modifier = Modifier.padding(bottom = 8.dp) .align(Alignment.Start))
-                TextField(value = "", onValueChange = {}, placeholder = {Text(text ="Repite la contraseña")},
+                TextField(
+                    value = confirmPassword,
+                    onValueChange = {newConfirmPassword -> confirmPassword = newConfirmPassword},
+                    visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        val image = if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                        IconButton(onClick = {confirmPasswordVisible = !confirmPasswordVisible}) {
+                            Icon(imageVector = image, contentDescription = null)
+                        }
+                    },
+                    placeholder = {Text(text ="Repite la contraseña")},
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -161,6 +198,14 @@ fun RegisterContent() {
                 )
 
                 //CheckBox
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Checkbox(
+                        checked = isChecked,
+                        onCheckedChange = {isChecked = it}
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(text = "Acepto los términos y condiciones")
+                }
 
 
 

@@ -90,7 +90,7 @@ fun RegisterContent() {
                 .padding(horizontal = 24.dp, vertical = 8.dp)
         ) {
 
-            //Cabecera de mi marca
+            //Cabecera de mi app
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -131,14 +131,13 @@ fun RegisterContent() {
                 fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp
             )
 
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(6.dp))
 
             Text(
                 text = "¡Empieza a cocinar!", fontSize = 28.sp,
                 fontWeight = FontWeight.Bold, color = Color(0xFF304D3B)
             )
 
-            Spacer(Modifier.height(2.dp))
 
             Text(
                 text = "Crea tu cuenta y organiza tu cocina",
@@ -184,7 +183,7 @@ fun RegisterContent() {
                 Text(
                     text = "Correo electrónico", color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
@@ -213,7 +212,7 @@ fun RegisterContent() {
                     text = "Contraseña",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
@@ -250,7 +249,7 @@ fun RegisterContent() {
                     text = "Confirmar contraseña",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
@@ -279,7 +278,6 @@ fun RegisterContent() {
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
-                Spacer(modifier = Modifier.height(2.dp))
 
                 //CheckBox
                 Row(
@@ -292,13 +290,12 @@ fun RegisterContent() {
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color(0XFF6B8F71),
                             uncheckedColor = Color(0XFF6B8F71)
-
                         )
                     )
 
                     Text(text = "Acepto los términos y condiciones", fontSize = 14.sp)
                 }
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Button(
@@ -318,9 +315,9 @@ fun RegisterContent() {
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
 
-                Text(text = "o")
+
+                Text(text = "o", modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Button(
@@ -333,14 +330,18 @@ fun RegisterContent() {
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp),
+                            .height(40.dp),
                         shape = RoundedCornerShape(30)
                     ) {
+
+                        Image(painter = painterResource(id = R.drawable.img),
+                            contentDescription = "Logo de Google")
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(text = "Registrarme con Google", fontSize = 18.sp)
                     }
                 }
 
-                Row(modifier = Modifier.fillMaxWidth() .padding(top = 80.dp)) {
+                Row(modifier = Modifier.fillMaxWidth() .padding(top = 75.dp)) {
                     Text("¿Ya tienes una cuenta? Inicia sesión",
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center)

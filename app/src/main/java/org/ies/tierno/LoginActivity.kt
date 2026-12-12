@@ -18,11 +18,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -109,27 +115,49 @@ fun LoginContent() {
                 horizontalAlignment = Alignment.CenterHorizontally) {
 
                 Text("Correo electrónico", color = Color(0xFF415B4B),
-                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp))
+                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
 
                 TextField(
                     value = "",
                     onValueChange = {},
                     placeholder = {Text(text = "correo@example.com")},
                     shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Mail,
+                            contentDescription = "Email",
+                            tint = Color(0xFF6B8F71)
+                        )
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
+                    )
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text("Contraseña", color = Color(0xFF415B4B),
-                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp))
+                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
 
                 TextField(
                     value = "",
                     onValueChange = {},
                     placeholder = {Text(text = "Introduce tu contraseña")},
                     shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Lock,
+                            contentDescription = "Pass",
+                            tint = Color(0xFF6B8F71)
+                        )
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
+                    )
                 )
 
                 //CheckBox
@@ -154,6 +182,12 @@ fun LoginContent() {
                 Row {
 
                     Button(onClick = {},
+                        colors = ButtonColors(
+                            containerColor = Color(0XFF6B8F71),
+                            contentColor = Color.White,
+                            disabledContentColor = Color.Gray,
+                            disabledContainerColor = Color.Black
+                        ),
                         modifier = Modifier.fillMaxWidth() .height(50.dp),
                         shape = RoundedCornerShape(15.dp)) {
                         Text(text = "Iniciar sesión", fontSize = 18.sp)
@@ -165,6 +199,12 @@ fun LoginContent() {
 
                 Row {
                     Button(onClick = {},
+                        colors = ButtonColors(
+                            containerColor = Color(0XFFFAF7DE),
+                            contentColor = Color.Black,
+                            disabledContentColor = Color.Gray,
+                            disabledContainerColor = Color.Black
+                        ),
                         modifier = Modifier.fillMaxWidth() .height(40.dp),
                         shape = RoundedCornerShape(15.dp)) {
 

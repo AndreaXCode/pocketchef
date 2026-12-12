@@ -309,7 +309,7 @@ fun RegisterContent() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(50.dp),
-                        shape = RoundedCornerShape(30)
+                        shape = RoundedCornerShape(15.dp)
                     ) {
                         Text(text = "Crear cuenta", fontSize = 18.sp)
                     }
@@ -331,29 +331,26 @@ fun RegisterContent() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(40.dp),
-                        shape = RoundedCornerShape(30)
+                        shape = RoundedCornerShape(15.dp)
                     ) {
 
                         Image(painter = painterResource(id = R.drawable.img),
                             contentDescription = "Logo de Google")
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Registrarme con Google", fontSize = 18.sp)
+                        Text(text = "Registrarme con Google", fontSize = 16.sp)
                     }
                 }
 
-                Row(modifier = Modifier.fillMaxWidth() .padding(top = 75.dp)) {
+                Spacer(modifier = Modifier.weight(1f))
+
+                Row {
                     Text("¿Ya tienes una cuenta? Inicia sesión",
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center)
                 }
 
 
-
-
-
-
             }
-
 
         }
 

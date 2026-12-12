@@ -1,6 +1,7 @@
 package org.ies.tierno
 
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -32,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -102,7 +105,8 @@ fun LoginContent() {
 
             Spacer(Modifier.height(10.dp))
 
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally) {
 
                 Text("Correo electrónico", color = Color(0xFF415B4B),
                     modifier = Modifier.padding(bottom = 4.dp, top = 10.dp))
@@ -145,10 +149,38 @@ fun LoginContent() {
                         color = Color(0XFF6B8F71))
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
-                Row() {
+                Row {
 
+                    Button(onClick = {},
+                        modifier = Modifier.fillMaxWidth() .height(50.dp),
+                        shape = RoundedCornerShape(15.dp)) {
+                        Text(text = "Iniciar sesión", fontSize = 18.sp)
+                    }
+                }
+
+                Text(text = "o", textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
+
+                Row {
+                    Button(onClick = {},
+                        modifier = Modifier.fillMaxWidth() .height(40.dp),
+                        shape = RoundedCornerShape(15.dp)) {
+
+                        Image(painter = painterResource(id = R.drawable.img),
+                            contentDescription = "Logo de Google")
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Text(text = "Continuar con Google", fontSize = 16.sp)
+                    }
+                }
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                Row {
+                    Text(text = "¿No tienes una cuenta? Regístrate", modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center)
                 }
 
 

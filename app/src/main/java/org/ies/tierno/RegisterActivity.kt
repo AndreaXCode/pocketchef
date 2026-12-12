@@ -30,11 +30,15 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxColors
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -120,21 +124,21 @@ fun RegisterContent() {
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
 
             Text(
                 text = "SABOREA CADA MOMENTO", fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp
             )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
             Text(
                 text = "¡Empieza a cocinar!", fontSize = 28.sp,
                 fontWeight = FontWeight.Bold, color = Color(0xFF304D3B)
             )
 
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(2.dp))
 
             Text(
                 text = "Crea tu cuenta y organiza tu cocina",
@@ -142,7 +146,7 @@ fun RegisterContent() {
                 color = Color(0xFF718176)
             )
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(10.dp))
 
 
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -152,12 +156,13 @@ fun RegisterContent() {
                     text = "Nombre",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 8.dp)
+                        .padding(bottom = 4.dp, top = 10.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
                     value = name,
                     onValueChange = {newName -> name = newName},
+                    shape = RoundedCornerShape(10.dp),
                     placeholder = { Text(text = "Tu nombre") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
@@ -167,20 +172,25 @@ fun RegisterContent() {
                             tint = Color(0xFF6B8F71)
                         )
                     },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFBCCDBF)
+                    )
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 //Email
                 Text(
                     text = "Correo electrónico", color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 8.dp)
+                        .padding(bottom = 4.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
                     value = email,
                     onValueChange = {newEmail -> email = newEmail},
+                    shape = RoundedCornerShape(10.dp),
                     placeholder = { Text(text = "correo@example.com") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
@@ -189,22 +199,27 @@ fun RegisterContent() {
                             contentDescription = "Email",
                             tint = Color(0xFF6B8F71)
                         )
-                    }
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
+                    )
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 //Password
                 Text(
                     text = "Contraseña",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 8.dp)
+                        .padding(bottom = 4.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
                     value = password,
                     onValueChange = { newPassword -> password = newPassword },
+                    shape = RoundedCornerShape(10.dp),
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image =
@@ -221,22 +236,27 @@ fun RegisterContent() {
                             contentDescription = "Pass",
                             tint = Color(0xFF6B8F71)
                         )
-                    }
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
+                    )
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 //Password
                 Text(
                     text = "Confirmar contraseña",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 8.dp)
+                        .padding(bottom = 4.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
                     value = confirmPassword,
                     onValueChange = { newConfirmPassword -> confirmPassword = newConfirmPassword },
+                    shape = RoundedCornerShape(10.dp),
                     visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image =
@@ -253,9 +273,13 @@ fun RegisterContent() {
                             contentDescription = "RepeatPass",
                             tint = Color(0xFF6B8F71)
                         )
-                    }
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color(0XFFf8f5ec),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
+                    )
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
                 //CheckBox
                 Row(
@@ -264,12 +288,17 @@ fun RegisterContent() {
                 ) {
                     Checkbox(
                         checked = isChecked,
-                        onCheckedChange = { isChecked = it }
+                        onCheckedChange = { isChecked = it },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = Color(0XFF6B8F71),
+                            uncheckedColor = Color(0XFF6B8F71)
+
+                        )
                     )
 
                     Text(text = "Acepto los términos y condiciones", fontSize = 14.sp)
                 }
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Button(
@@ -297,7 +326,7 @@ fun RegisterContent() {
                     Button(
                         onClick = {},
                         colors = ButtonColors(
-                            containerColor = Color(0XFFFFFDF7),
+                            containerColor = Color(0XFFFAF7DE),
                             contentColor = Color.Black,
                             disabledContentColor = Color.Gray,
                             disabledContainerColor = Color.Black
@@ -309,6 +338,12 @@ fun RegisterContent() {
                     ) {
                         Text(text = "Registrarme con Google", fontSize = 18.sp)
                     }
+                }
+
+                Row(modifier = Modifier.fillMaxWidth() .padding(top = 80.dp)) {
+                    Text("¿Ya tienes una cuenta? Inicia sesión",
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center)
                 }
 
 

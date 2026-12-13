@@ -133,7 +133,7 @@ fun LoginContent() {
 
                 Text("Correo electrónico", color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp, top = 10.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start)) //Alineo el texto a la izquierda
 
                 TextField(
@@ -159,7 +159,7 @@ fun LoginContent() {
 
                 Text("Contraseña", color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp, top = 10.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start))
 
                 TextField(
@@ -192,7 +192,6 @@ fun LoginContent() {
                 Row(horizontalArrangement = Arrangement.End,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .align(Alignment.Start)
                         .padding(vertical = 10.dp)) {
 
                     Text(text = "¿Has olvidado tu contraseña?",

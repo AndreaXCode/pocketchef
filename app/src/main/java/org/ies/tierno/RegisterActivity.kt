@@ -139,7 +139,6 @@ fun RegisterContent() {
                 fontWeight = FontWeight.Bold, color = Color(0xFF304D3B)
             )
 
-
             Text(
                 text = "Crea tu cuenta y organiza tu cocina",
                 fontSize = 14.sp,
@@ -148,7 +147,6 @@ fun RegisterContent() {
 
             Spacer(Modifier.height(10.dp))
 
-
             //Formulario con todos los campos
             Column(Modifier.fillMaxWidth() .weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
 
@@ -156,14 +154,14 @@ fun RegisterContent() {
                     text = "Nombre completo",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
-                        .padding(bottom = 4.dp, top = 10.dp)
+                        .padding(bottom = 4.dp, top = 5.dp)
                         .align(Alignment.Start)
                 )
                 TextField(
                     value = name,
                     onValueChange = {newName -> name = newName},
                     shape = RoundedCornerShape(10.dp),
-                    placeholder = { Text(text = "Nombre completo") },
+                    placeholder = { Text(text = "Escribe tu nombre") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -207,7 +205,7 @@ fun RegisterContent() {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                //Password, con boton del ojito
+                //Password, con icon del ojo
                 Text(
                     text = "Contraseña",
                     color = Color(0xFF415B4B),

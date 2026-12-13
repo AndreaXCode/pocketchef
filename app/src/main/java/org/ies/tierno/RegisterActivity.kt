@@ -102,12 +102,20 @@ fun RegisterContent() {
                 Spacer(modifier = Modifier.width(15.dp))
 
                 Column {
-                    Text(
-                        text = "PocketChef",
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF304D3B)
-                    )
+
+                    Row {
+                        Text(
+                            text = "Pocket",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF304D3B)
+                        )
+
+                        Text(text = "Chef",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFD97742))
+                    }
 
                     Text(
                         text = "Tu cocina, mejor organizada",

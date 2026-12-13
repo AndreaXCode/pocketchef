@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
@@ -67,7 +69,7 @@ class LoginActivity : ComponentActivity() {
 @Composable
 fun LoginContent() {
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+    Scaffold(modifier = Modifier.fillMaxSize(), containerColor = Color(0xFFf8f5ec)) { innerPadding ->
 
         //Estados
         var email by remember { mutableStateOf("") }
@@ -105,7 +107,7 @@ fun LoginContent() {
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            Text("Saborea cada momento", fontSize = 11.sp,
+            Text("SABOREA CADA MOMENTO", fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold, color = Color(0xFFD97742), letterSpacing = 1.sp)
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -139,7 +141,7 @@ fun LoginContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
+                        focusedContainerColor = Color(0xFFE6EDE7),
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
@@ -170,29 +172,33 @@ fun LoginContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
+                        focusedContainerColor = Color(0xFFE6EDE7),
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
 
                 //CheckBox
                 Row(verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.align(Alignment.Start)) {
+                    modifier = Modifier.fillMaxWidth() .align(Alignment.Start) .padding(vertical = 10.dp)) {
                     Checkbox(
                         checked = isChecked,
                         onCheckedChange = {isChecked = it},
+                        modifier = Modifier.size(20.dp),
                         colors = CheckboxDefaults.colors(
                             checkedColor = Color(0XFF6B8F71),
                             uncheckedColor = Color(0XFF6B8F71)
                         )
                     )
 
-                    Text(text = "Recordarme", fontSize = 11.sp)
+                    Spacer(modifier = Modifier.width(8.dp))
 
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = "Recordarme", fontSize = 12.sp)
+
+                    Spacer(modifier = Modifier.weight(1f))
+
 
                     Text(text = "¿Has olvidado tu contraseña?",
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp, fontWeight = FontWeight.Bold,
                         color = Color(0XFF6B8F71))
                 }
 
@@ -201,7 +207,7 @@ fun LoginContent() {
                 Row {
 
                     Button(onClick = {},
-                        colors = ButtonColors(
+                        colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0XFF6B8F71),
                             contentColor = Color.White,
                             disabledContentColor = Color.Gray,
@@ -218,8 +224,8 @@ fun LoginContent() {
 
                 Row {
                     Button(onClick = {},
-                        colors = ButtonColors(
-                            containerColor = Color(0XFFFAF7DE),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFE0DCD1),
                             contentColor = Color.Black,
                             disabledContentColor = Color.Gray,
                             disabledContainerColor = Color.Black
@@ -237,17 +243,14 @@ fun LoginContent() {
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                Row {
-                    Text(text = "¿No tienes una cuenta? Regístrate", modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center)
+                Row (modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    Text(text = "¿No tienes una cuenta? ")
+                    Text(text = "Regístrate", fontWeight = FontWeight.Bold, color = Color(0xFFD97742))
                 }
 
 
 
-
-
             }
-
 
 
         }

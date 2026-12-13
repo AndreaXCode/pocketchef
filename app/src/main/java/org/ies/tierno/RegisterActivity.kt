@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,31 +13,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
-import androidx.compose.material.icons.filled.ArrowRightAlt
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,14 +40,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,7 +65,7 @@ class RegisterActivity : ComponentActivity() {
 
 @Composable
 fun RegisterContent() {
-    Scaffold(modifier = Modifier.fillMaxSize() .background(Color(0xFFf8f5ec))) { innerPadding ->
+    Scaffold(modifier = Modifier.fillMaxSize(), containerColor = Color(0xFFf8f5ec)) { innerPadding ->
 
         //Estados que voy a necesitar
         var name by remember { mutableStateOf("") }
@@ -88,6 +80,7 @@ fun RegisterContent() {
             modifier = Modifier
                 .padding(innerPadding)
                 .padding(horizontal = 22.dp, vertical = 8.dp)
+                .verticalScroll(rememberScrollState())
         ) {
 
             //Cabecera de mi app
@@ -152,7 +145,7 @@ fun RegisterContent() {
 
                 //Nombre
                 Text(
-                    text = "Nombre",
+                    text = "Nombre completo",
                     color = Color(0xFF415B4B),
                     modifier = Modifier
                         .padding(bottom = 4.dp, top = 10.dp)
@@ -172,8 +165,8 @@ fun RegisterContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
-                        unfocusedContainerColor = Color(0xFFBCCDBF)
+                        focusedContainerColor = Color(0xFFE6EDE7),
+                        unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
 
@@ -200,7 +193,7 @@ fun RegisterContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
+                        focusedContainerColor = Color(0xFFE6EDE7),
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
@@ -237,7 +230,7 @@ fun RegisterContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
+                        focusedContainerColor = Color(0xFFE6EDE7),
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
@@ -274,7 +267,7 @@ fun RegisterContent() {
                         )
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0XFFf8f5ec),
+                        focusedContainerColor = Color(0xFFE6EDE7),
                         unfocusedContainerColor = Color(0xFFCDDACF)
                     )
                 )
@@ -293,60 +286,66 @@ fun RegisterContent() {
                         )
                     )
 
-                    Text(text = "Acepto los términos y condiciones", fontSize = 11.sp)
+                    Row() {
+                        Text(text = "Acepto los ", fontSize = 12.sp)
+                        Text(text = "términos y condiciones", fontWeight = FontWeight.Bold,fontSize = 12.sp, color = Color(0XFF6B8F71))
+                    }
+
                 }
                 Spacer(modifier = Modifier.height(4.dp))
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Button(
-                        onClick = {},
-                        colors = ButtonColors(
-                            containerColor = Color(0XFF6B8F71),
-                            contentColor = Color.White,
-                            disabledContentColor = Color.Gray,
-                            disabledContainerColor = Color.Black
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp),
-                        shape = RoundedCornerShape(15.dp)
-                    ) {
-                        Text(text = "Crear cuenta", fontSize = 18.sp)
-                    }
+
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0XFF6B8F71),
+                        contentColor = Color.White,
+                        disabledContentColor = Color.Gray,
+                        disabledContainerColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(15.dp)
+                ) {
+                    Text(text = "Crear cuenta", fontSize = 18.sp)
                 }
+
 
 
 
                 Text(text = "o", modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Button(
-                        onClick = {},
-                        colors = ButtonColors(
-                            containerColor = Color(0XFFFAF7DE),
-                            contentColor = Color.Black,
-                            disabledContentColor = Color.Gray,
-                            disabledContainerColor = Color.Black
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(40.dp),
-                        shape = RoundedCornerShape(15.dp)
-                    ) {
 
-                        Image(painter = painterResource(id = R.drawable.img),
-                            contentDescription = "Logo de Google")
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Registrarme con Google", fontSize = 16.sp)
-                    }
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFE0DCD1),
+                        contentColor = Color.Black,
+                        disabledContentColor = Color.Gray,
+                        disabledContainerColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(40.dp),
+                    shape = RoundedCornerShape(15.dp)
+                ) {
+
+                    Image(
+                        painter = painterResource(id = R.drawable.img),
+                        contentDescription = "Logo de Google"
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = "Registrarme con Google", fontSize = 16.sp)
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
 
-                Row {
-                    Text("¿Ya tienes una cuenta? Inicia sesión",
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center)
+                Spacer(modifier = Modifier.height(70.dp))
+
+                Row (modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center) {
+                    Text("¿Ya tienes una cuenta? ")
+                    Text("Inicia sesión", fontWeight = FontWeight.Bold, color = Color(0xFFD97742))
                 }
 
 

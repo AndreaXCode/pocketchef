@@ -67,7 +67,7 @@ class RegisterActivity : ComponentActivity() {
 fun RegisterContent() {
     Scaffold(modifier = Modifier.fillMaxSize(), containerColor = Color(0xFFf8f5ec)) { innerPadding ->
 
-        //Estados que voy a necesitar
+        //Estados que voy a necesitar para guardar los datos del formulario
         var name by remember { mutableStateOf("") }
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
@@ -76,10 +76,12 @@ fun RegisterContent() {
         var confirmPasswordVisible by remember { mutableStateOf(false) }
         var isChecked by remember { mutableStateOf(false) } //Checkbox desactivado
 
+        //Columna principal, con scroll vertical
         Column(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 22.dp, vertical = 8.dp)
+                .padding(horizontal = 20.dp, vertical = 8.dp)
                 .verticalScroll(rememberScrollState())
         ) {
 
@@ -91,8 +93,8 @@ fun RegisterContent() {
                     painter = painterResource(id = R.drawable.logo),
                     contentDescription = "Logo de mi app",
                     modifier = Modifier
-                        .width(64.dp)
-                        .height(64.dp),
+                        .width(90.dp)
+                        .height(90.dp),
 
                     contentScale = ContentScale.Crop
                 )
@@ -100,7 +102,6 @@ fun RegisterContent() {
                 Spacer(modifier = Modifier.width(15.dp))
 
                 Column {
-                    //Nombre de App
                     Text(
                         text = "PocketChef",
                         fontSize = 24.sp,
@@ -108,7 +109,6 @@ fun RegisterContent() {
                         color = Color(0xFF304D3B)
                     )
 
-                    //Pequeña frase
                     Text(
                         text = "Tu cocina, mejor organizada",
                         fontSize = 13.sp,
@@ -141,9 +141,9 @@ fun RegisterContent() {
             Spacer(Modifier.height(10.dp))
 
 
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            //Formulario con todos los campos
+            Column(Modifier.fillMaxWidth() .weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
 
-                //Nombre
                 Text(
                     text = "Nombre completo",
                     color = Color(0xFF415B4B),
@@ -155,7 +155,7 @@ fun RegisterContent() {
                     value = name,
                     onValueChange = {newName -> name = newName},
                     shape = RoundedCornerShape(10.dp),
-                    placeholder = { Text(text = "Tu nombre") },
+                    placeholder = { Text(text = "Nombre completo") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
@@ -172,7 +172,6 @@ fun RegisterContent() {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                //Email
                 Text(
                     text = "Correo electrónico", color = Color(0xFF415B4B),
                     modifier = Modifier
@@ -200,7 +199,7 @@ fun RegisterContent() {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                //Password
+                //Password, con boton del ojito
                 Text(
                     text = "Contraseña",
                     color = Color(0xFF415B4B),
@@ -237,7 +236,6 @@ fun RegisterContent() {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                //Password
                 Text(
                     text = "Confirmar contraseña",
                     color = Color(0xFF415B4B),
@@ -286,6 +284,7 @@ fun RegisterContent() {
                         )
                     )
 
+                    //Dividí el texto para dar estilo solo a una parte
                     Row() {
                         Text(text = "Acepto los ", fontSize = 12.sp)
                         Text(text = "términos y condiciones", fontWeight = FontWeight.Bold,fontSize = 12.sp, color = Color(0XFF6B8F71))
@@ -310,8 +309,6 @@ fun RegisterContent() {
                 ) {
                     Text(text = "Crear cuenta", fontSize = 18.sp)
                 }
-
-
 
 
                 Text(text = "o", modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
@@ -339,20 +336,15 @@ fun RegisterContent() {
                     Text(text = "Registrarme con Google", fontSize = 16.sp)
                 }
 
-
-                Spacer(modifier = Modifier.height(70.dp))
+                Spacer(modifier = Modifier.weight(1f))
 
                 Row (modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center) {
                     Text("¿Ya tienes una cuenta? ")
                     Text("Inicia sesión", fontWeight = FontWeight.Bold, color = Color(0xFFD97742))
                 }
-
-
             }
-
         }
-
     }
 }
 

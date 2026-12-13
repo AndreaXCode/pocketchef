@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -75,20 +78,22 @@ fun LoginContent() {
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
         var passwordVisible by remember { mutableStateOf(false) }
-        var isChecked by remember { mutableStateOf(false) }
 
-
-
+        //fillMaxSize me permite ocupar todx el alto del movil, da igual el tamaño
+        //Permito deslizar mi contenido con verticalScroll
         Column(modifier = Modifier
+            .fillMaxSize()
             .padding(innerPadding)
-            .padding(horizontal = 22.dp, vertical = 8.dp)) {
+            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .verticalScroll(rememberScrollState())
+        ) {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(painter = painterResource(id = R.drawable.logo),
                     contentDescription = "Logo de mi app",
                     modifier = Modifier
-                        .width(64.dp)
-                        .height(64.dp),
+                        .width(90.dp)
+                        .height(90.dp),
                     contentScale = ContentScale.Crop)
 
                 Spacer(Modifier.width(15.dp))
@@ -121,11 +126,15 @@ fun LoginContent() {
 
             Spacer(Modifier.height(10.dp))
 
-            Column(modifier = Modifier.fillMaxWidth(),
+            //Formulario de inicio de sesión
+            //Uso weight(1f) para estirar la column y que ocupe todx el espacio vertical disponible
+            Column(modifier = Modifier.fillMaxWidth() .weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally) {
 
                 Text("Correo electrónico", color = Color(0xFF415B4B),
-                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
+                    modifier = Modifier
+                        .padding(bottom = 4.dp, top = 10.dp)
+                        .align(Alignment.Start)) //Alineo el texto a la izquierda
 
                 TextField(
                     value = email,
@@ -149,13 +158,16 @@ fun LoginContent() {
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text("Contraseña", color = Color(0xFF415B4B),
-                    modifier = Modifier.padding(bottom = 4.dp, top = 10.dp) .align(Alignment.Start))
+                    modifier = Modifier
+                        .padding(bottom = 4.dp, top = 10.dp)
+                        .align(Alignment.Start))
 
                 TextField(
                     value = password,
                     onValueChange = {newPassword -> password = newPassword},
                     placeholder = {Text(text = "Introduce tu contraseña")},
                     shape = RoundedCornerShape(10.dp),
+                    //Muestra u oculta los caracteres de la pass según el estado de passwordVisible, uso un icon
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
@@ -177,25 +189,11 @@ fun LoginContent() {
                     )
                 )
 
-                //CheckBox
-                Row(verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth() .align(Alignment.Start) .padding(vertical = 10.dp)) {
-                    Checkbox(
-                        checked = isChecked,
-                        onCheckedChange = {isChecked = it},
-                        modifier = Modifier.size(20.dp),
-                        colors = CheckboxDefaults.colors(
-                            checkedColor = Color(0XFF6B8F71),
-                            uncheckedColor = Color(0XFF6B8F71)
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    Text(text = "Recordarme", fontSize = 12.sp)
-
-                    Spacer(modifier = Modifier.weight(1f))
-
+                Row(horizontalArrangement = Arrangement.End,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.Start)
+                        .padding(vertical = 10.dp)) {
 
                     Text(text = "¿Has olvidado tu contraseña?",
                         fontSize = 13.sp, fontWeight = FontWeight.Bold,
@@ -204,43 +202,51 @@ fun LoginContent() {
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                Row {
 
-                    Button(onClick = {},
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0XFF6B8F71),
-                            contentColor = Color.White,
-                            disabledContentColor = Color.Gray,
-                            disabledContainerColor = Color.Black
-                        ),
-                        modifier = Modifier.fillMaxWidth() .height(50.dp),
-                        shape = RoundedCornerShape(15.dp)) {
-                        Text(text = "Iniciar sesión", fontSize = 18.sp)
-                    }
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0XFF6B8F71),
+                        contentColor = Color.White,
+                        disabledContentColor = Color.Gray,
+                        disabledContainerColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(15.dp)
+                ) {
+                    Text(text = "Iniciar sesión", fontSize = 18.sp)
                 }
+
 
                 Text(text = "o", textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 6.dp, bottom = 6.dp))
 
-                Row {
-                    Button(onClick = {},
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFE0DCD1),
-                            contentColor = Color.Black,
-                            disabledContentColor = Color.Gray,
-                            disabledContainerColor = Color.Black
-                        ),
-                        modifier = Modifier.fillMaxWidth() .height(40.dp),
-                        shape = RoundedCornerShape(15.dp)) {
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFE0DCD1),
+                        contentColor = Color.Black,
+                        disabledContentColor = Color.Gray,
+                        disabledContainerColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(40.dp),
+                    shape = RoundedCornerShape(15.dp)
+                ) {
 
-                        Image(painter = painterResource(id = R.drawable.img),
-                            contentDescription = "Logo de Google")
-                        Spacer(modifier = Modifier.width(8.dp))
+                    Image(
+                        painter = painterResource(id = R.drawable.img),
+                        contentDescription = "Logo de Google"
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
 
-                        Text(text = "Continuar con Google", fontSize = 16.sp)
-                    }
+                    Text(text = "Continuar con Google", fontSize = 16.sp)
                 }
 
+                //Importante, empujo el texto hacia abajo. Se ajusta dependiendo del tamaño
                 Spacer(modifier = Modifier.weight(1f))
 
                 Row (modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
@@ -249,9 +255,7 @@ fun LoginContent() {
                 }
 
 
-
             }
-
 
         }
 
